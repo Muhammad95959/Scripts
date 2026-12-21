@@ -19,7 +19,7 @@ if [ ! -f "${ZSH_DIR}/zsh_history_${DATE}.bak" ]; then
   find "${CLIPHIST_DIR}" -maxdepth 1 -name 'cliphist_db_*.bak' | sort -r | tail -n +6 | xargs -r rm --
 
   sudo snapper create
-  ~/Scripts/arch-sync.sh backup
+  ~/Scripts/arch-sync.sh backup --force
   mkdir -p ~/.cache/aur && curl -s https://aur.archlinux.org/packages.gz | gzip -d >~/.cache/aur/packages.txt &
   sudo updatedb &
 fi
