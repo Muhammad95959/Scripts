@@ -62,10 +62,6 @@ tmp_a="$(mktemp)"
 tmp_b="$(mktemp)"
 trap 'rm -f "$tmp_a" "$tmp_b"' EXIT
 
-skip_on_live() {  # REL
-  [[ "$1" == boot/loader/entries/arch-fallback.conf && ! -f /boot/initramfs-linux.img ]]
-}
-
 mode_repo() {  # REL SRC
   if [[ "$1" == usr/local/bin/* ]]; then echo 755
   else stat -c '%a' "$2"
@@ -130,7 +126,6 @@ cmd_status() {
   while IFS= read -r src; do
     rel="${src#"$DEST"/}"
     live="/$rel"
-    skip_on_live "$rel" && continue
 
     to_live "$rel" "$src" "$tmp_a"
 
@@ -237,11 +232,6 @@ cmd_deploy() {
   while IFS= read -r src; do
     rel="${src#"$DEST"/}"
     dst="/$rel"
-
-    if skip_on_live "$rel"; then
-      echo "  - $dst (skipped: no /boot/initramfs-linux.img)"
-      continue
-    fi
 
     to_live "$rel" "$src" "$tmp_a"
     mode="$(mode_repo "$rel" "$src")"
